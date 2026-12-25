@@ -29,32 +29,30 @@ function CertSheet({ index, title, image }: { index: number; title: string; imag
         <span className="shrink-0 text-[10px] font-semibold tracking-wide text-neutral-400">0{index + 1}</span>
         <span className="line-clamp-2 text-right text-[11px] font-medium leading-tight text-neutral-800">{title}</span>
       </div>
-      <a
-        href={image.src}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.08em] text-neutral-400 underline decoration-neutral-300 underline-offset-2 hover:text-black"
-      >
-        View full size ↗
-      </a>
     </div>
   );
 }
 
 export default function CertFolder() {
-  const sheets: MemoSheet[] = certifications.map((cert, index) => ({
-    id: cert.image,
-    label: `Certificate ${index + 1}: ${cert.title}`,
-    paper: "#ffffff",
-    content: <CertSheet index={index} title={cert.title} image={certificateImages[cert.image]} />,
-  }));
+  const sheets: MemoSheet[] = certifications.map((cert, index) => {
+    const image = certificateImages[cert.image];
+    return {
+      id: cert.image,
+      label: `Certificate ${index + 1}: ${cert.title}`,
+      paper: "#ffffff",
+      href: image.src,
+      content: <CertSheet index={index} title={cert.title} image={image} />,
+    };
+  });
 
   return (
     <MemoFolder
       title="Certifications"
       subtitle={`${certifications.length} certificates`}
       sheets={sheets}
-      glow={["#f4f4f4", "#8f8f8f"]}
+      glow={["#ececec", "#a3a3a3"]}
+      tone="light"
+      className="cert-folder"
     />
   );
 }

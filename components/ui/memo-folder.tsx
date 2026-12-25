@@ -17,6 +17,8 @@ export interface MemoSheet {
   content: ReactNode;
   /** Paper colour */
   paper?: string;
+  /** When set, clicking the sheet in the open fan opens this URL instead of picking the sheet. */
+  href?: string;
 }
 
 export interface MemoFolderProps {
@@ -26,6 +28,8 @@ export interface MemoFolderProps {
   sheets?: MemoSheet[];
   /** Two colours glowing through the front cover */
   glow?: [string, string];
+  /** "light" renders the folder in the site's white-card palette. */
+  tone?: "dark" | "light";
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   className?: string;
@@ -45,6 +49,7 @@ export function MemoFolder({
   subtitle = "14 March",
   sheets = [],
   glow = ["#ff4b1f", "#ff9d5c"],
+  tone = "dark",
   defaultOpen = false,
   onOpenChange,
   className,
@@ -108,7 +113,7 @@ export function MemoFolder({
 
         {/* Back panel with its tab */}
         <svg viewBox="0 0 290 214" className="absolute inset-0 size-full overflow-visible" aria-hidden>
-          <path d="M0 24C0 10.7 10.7 0 24 0h70c8 0 13 3 18 9l5 6c4 5 9 7 15 7h134c13.3 0 24 10.7 24 24v144c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24Z" className="fill-[#1d1c20] dark:fill-[#2c2b30]" />
+          <path d="M0 24C0 10.7 10.7 0 24 0h70c8 0 13 3 18 9l5 6c4 5 9 7 15 7h134c13.3 0 24 10.7 24 24v144c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24Z" className={tone === "light" ? "fill-[#e7e4de]" : "fill-[#1d1c20] dark:fill-[#2c2b30]"} />
           <path d="M1 24C1 11.3 11.3 1 24 1h70c7.6 0 12.3 2.8 17.2 8.6l5 6C120.5 20.8 125.7 23 132 23h134c12.7 0 23 10.3 23 23" fill="none" stroke="#fff" strokeOpacity="0.16" />
         </svg>
 
@@ -133,14 +138,22 @@ export function MemoFolder({
                 <div ref={(el) => void el?.toggleAttribute("inert", !up)} className="h-full">
                   {s.content}
                 </div>
-                {open && !up && (
+                {open && !up && (s.href ? (
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open ${s.label}`}
+                    className="absolute inset-0 rounded-[14px] outline-none transition-colors duration-150 hover:bg-black/5 focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-zinc-900/60"
+                  />
+                ) : (
                   <button
                     type="button"
                     aria-label={`Read ${s.label}`}
                     onClick={() => setPicked(s.id)}
                     className="absolute inset-0 rounded-[14px] outline-none transition-colors duration-150 hover:bg-white/10 focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-zinc-900/60"
                   />
-                )}
+                ))}
               </div>
             </motion.div>
           );
@@ -154,7 +167,12 @@ export function MemoFolder({
           onClick={() => (picked ? setPicked(null) : toggle(!open))}
           onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHover(true)}
           onBlur={() => setHover(false)}
-          className="group absolute inset-x-0 bottom-0 z-20 h-[174px] overflow-hidden rounded-[24px] bg-[#141316] text-left text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_0_0_1px_rgba(255,255,255,0.07),0_-6px_18px_-8px_rgba(0,0,0,0.55)] outline-none dark:bg-[#212024]"
+          className={cn(
+            "group absolute inset-x-0 bottom-0 z-20 h-[174px] overflow-hidden rounded-[24px] text-left outline-none",
+            tone === "light"
+              ? "bg-[#fbfaf7] text-[#1c1b19] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08),0_-6px_18px_-8px_rgba(0,0,0,0.25)]"
+              : "bg-[#141316] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_0_0_1px_rgba(255,255,255,0.07),0_-6px_18px_-8px_rgba(0,0,0,0.55)] dark:bg-[#212024]"
+          )}
           style={{ transformOrigin: "50% 100%" }}
           initial={false}
           animate={{ rotateX: reduce ? 0 : lid, opacity: reduce && open ? 0.92 : 1 }}
@@ -174,16 +192,16 @@ export function MemoFolder({
             }}
           />
           <span aria-hidden className="absolute inset-0 opacity-[0.22] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
-          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0)_22%,rgba(0,0,0,0.2))]" />
+          <span aria-hidden className={cn("absolute inset-0", tone === "light" ? "bg-[linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0)_22%,rgba(0,0,0,.05))]" : "bg-[linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0)_22%,rgba(0,0,0,0.2))]")} />
           {/* Stitching, a hair inside the edge */}
-          <span aria-hidden className="absolute inset-[7px] rounded-[18px] border border-dashed border-white/[0.17]" />
-          <span aria-hidden className="absolute inset-0 rounded-[24px] ring-inset ring-white/70 group-focus-visible:ring-2" />
+          <span aria-hidden className={cn("absolute inset-[7px] rounded-[18px] border border-dashed", tone === "light" ? "border-black/10" : "border-white/[0.17]")} />
+          <span aria-hidden className={cn("absolute inset-0 rounded-[24px] ring-inset group-focus-visible:ring-2", tone === "light" ? "ring-black/20" : "ring-white/70")} />
           <span className="absolute inset-x-5 bottom-[18px] flex items-end justify-between">
             <span>
               <span className="block text-[22px] font-semibold leading-7 tracking-[-0.03em]">{title}</span>
-              <span className="block text-[13.5px] font-medium text-white/70">{subtitle}</span>
+              <span className={cn("block text-[13.5px] font-medium", tone === "light" ? "text-[#1c1b19]/60" : "text-white/70")}>{subtitle}</span>
             </span>
-            <span className="relative h-5 min-w-14 text-right text-[13.5px] font-medium tabular-nums text-white/70">
+            <span className={cn("relative h-5 min-w-14 text-right text-[13.5px] font-medium tabular-nums", tone === "light" ? "text-[#1c1b19]/60" : "text-white/70")}>
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={picked ? "back" : open ? "close" : "n"}
