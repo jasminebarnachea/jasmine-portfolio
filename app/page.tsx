@@ -1,7 +1,7 @@
 import About from "../components/About";
 import Certifications from "../components/Certifications";
 import Credentials from "../components/Credentials";
-import ProjectsFan from "../components/ProjectsFan";
+import DesktopProjects from "../components/DesktopProjects";
 import Focus from "../components/Focus";
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
@@ -18,7 +18,7 @@ export default function Home() {
     <ClickEffects />
     <Navigation />
     <ScrollReveal />
-    <main id="top" className="shell"><Hero /><ProjectsFan /><Focus /><Stack /><ServicesPreview /><div className="certificates-education-summary"><div className="education-summary"><Credentials /><Certifications /></div><div className="certificates-contact"><About /><SocialCard /></div></div></main>
+    <main id="top" className="shell"><Hero /><DesktopProjects /><Focus /><Stack /><ServicesPreview /><div className="certificates-education-summary"><div className="education-summary"><Credentials /><Certifications /></div><div className="certificates-contact"><About /><SocialCard /></div></div></main>
     <Footer />
     <JasChat />
   </div>;

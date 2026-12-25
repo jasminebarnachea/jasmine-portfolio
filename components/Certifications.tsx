@@ -6,6 +6,7 @@ import intro from "../assets/certficates/Intro.jpg";
 import oracle from "../assets/certficates/oracle.jpg";
 import smartbridge from "../assets/certficates/smartbridge.jpg";
 import { certifications } from "../data/portfolio";
+import CertFolder from "./CertFolder";
 
 const certificateImages = {
   "ccna-enterprise": ccnaEnterprise,
@@ -25,13 +26,7 @@ export default function Certifications({ variant = "featured" }: CertificationsP
 
   return <section id="certifications" className="section">
     <div className="section-head"><span className="section-title">06 — Certifications</span></div>
-    {variant === "featured" ? <div className="certificate-name-list">{visibleCertifications.map((cert, index) => <a
-      href={certificateImages[cert.image as keyof typeof certificateImages].src}
-      target="_blank"
-      rel="noreferrer"
-      key={cert.title}
-      aria-label={`View ${cert.title} certificate screenshot`}
-    ><span>0{index + 1}</span><strong>{cert.title}</strong><span aria-hidden="true">↗</span></a>)}</div> : <div className="certificate-screenshot-grid certificate-screenshot-grid--archive">{visibleCertifications.map((cert, index) => <a
+    {variant === "featured" ? <div className="cert-folder-wrap"><CertFolder /></div> : <div className="certificate-screenshot-grid certificate-screenshot-grid--archive">{visibleCertifications.map((cert, index) => <a
       className="certificate-screenshot-card"
       href={certificateImages[cert.image as keyof typeof certificateImages].src}
       target="_blank"
