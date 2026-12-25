@@ -1,10 +1,9 @@
 import About from "../components/About";
 import Certifications from "../components/Certifications";
 import Credentials from "../components/Credentials";
-import DesktopProjects from "../components/DesktopProjects";
+import ProjectsFan from "../components/ProjectsFan";
 import Focus from "../components/Focus";
 import Footer from "../components/Footer";
-import Gear from "../components/Gear";
 import Hero from "../components/Hero";
 import JasChat from "../components/JasChat";
 import Navigation from "../components/Navigation";
@@ -19,7 +18,7 @@ export default function Home() {
     <ClickEffects />
     <Navigation />
     <ScrollReveal />
-    <main id="top" className="shell"><Hero /><DesktopProjects /><Focus /><Stack /><ServicesPreview /><div className="certificates-education-summary"><div className="education-summary"><Credentials /><Certifications /></div><div className="certificates-contact"><About /><SocialCard /></div></div><div className="post-project-grid"><Gear /></div></main>
+    <main id="top" className="shell"><Hero /><ProjectsFan /><Focus /><Stack /><ServicesPreview /><div className="certificates-education-summary"><div className="education-summary"><Credentials /><Certifications /></div><div className="certificates-contact"><About /><SocialCard /></div></div></main>
     <Footer />
     <JasChat />
   </div>;
