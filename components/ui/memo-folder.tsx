@@ -123,7 +123,7 @@ export function MemoFolder({
           return (
             <motion.div
               key={s.id}
-              className={cn("absolute bottom-3 left-1/2 -ml-[94px] h-[232px] w-[188px]", up ? "z-30" : "z-10")}
+              className={cn("mf-sheet absolute bottom-3 left-1/2 -ml-[94px] h-[232px] w-[188px]", up ? "z-30" : "z-10")}
               initial={false}
               animate={place(i)}
               transition={reduce ? { duration: 0 } : { ...spring, delay: open && !picked ? i * 0.035 : 0 }}

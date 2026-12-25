@@ -21,9 +21,9 @@ const certificateImages: Record<string, StaticImageData> = {
 
 function CertSheet({ index, title, image }: { index: number; title: string; image: StaticImageData }) {
   return (
-    <div className="flex h-full flex-col bg-white p-3">
+    <div className="cert-sheet flex h-full flex-col bg-white p-3">
       <div className="relative min-h-0 flex-1 overflow-hidden rounded-[8px] border border-neutral-200 bg-neutral-100">
-        <img src={image.src} alt={title} draggable={false} className="absolute inset-0 h-full w-full object-contain" />
+        <img src={image.src} alt={title} draggable={false} className="cert-sheet-img absolute inset-0 h-full w-full object-contain" />
       </div>
       <div className="mt-2 flex items-center justify-between gap-2">
         <span className="shrink-0 text-[10px] font-semibold tracking-wide text-neutral-400">0{index + 1}</span>
