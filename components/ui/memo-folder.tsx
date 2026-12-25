@@ -89,13 +89,13 @@ export function MemoFolder({
     const t = items.length === 1 ? 0 : (i / (items.length - 1)) * 2 - 1;
     const id = items[i].id;
     const dense = items.length > 4;
-    const air = hov !== null ? (dense ? 1.45 : 2.2) : 1;
+    const air = hov !== null ? (dense ? 1.6 : 2.2) : 1;
     if (picked === id) return { x: 0, y: -132, rotate: 0, scale: 1.16 };
     if (picked) return { x: t * (dense ? 40 : 58), y: -34, rotate: t * 6, scale: 0.94 };
     if (mode === "open") {
       if (dense) {
         const k = i - (items.length - 1) / 2;
-        return { x: k * 175 * air, y: -172 - Math.abs(k) * 9, rotate: k * 4, scale: 0.72 };
+        return { x: k * 215 * air, y: -172 - Math.abs(k) * 9, rotate: k * 4, scale: 0.72 };
       }
       return { x: t * 88 * air, y: -138 + Math.abs(t) * 22, rotate: t * 11 * air, scale: 1 };
     }
