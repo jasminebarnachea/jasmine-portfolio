@@ -155,7 +155,7 @@
 }
 
 /* Project showcase */
-.cert-folder-wrap{display:flex;justify-content:center;padding:26px 0 6px}
+.cert-folder-wrap{position:relative;z-index:30;display:flex;justify-content:center;padding:26px 0 6px}
 .cert-folder{zoom:.76;transition:zoom .45s ease}
 .cert-folder-wrap:hover .cert-folder{zoom:.84}
 .mf-sheet:hover{z-index:45!important}

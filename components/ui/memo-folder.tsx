@@ -17,6 +17,8 @@ export interface MemoSheet {
   content: ReactNode;
   /** Paper colour */
   paper?: string;
+  /** Caption rendered under the sheet (stays readable when the sheet is scaled down). */
+  tag?: string;
   /** When set, clicking the sheet in the open fan opens this URL instead of picking the sheet. */
   href?: string;
 }
@@ -87,10 +89,16 @@ export function MemoFolder({
     const t = items.length === 1 ? 0 : (i / (items.length - 1)) * 2 - 1;
     const id = items[i].id;
     const dense = items.length > 4;
-    const air = hov !== null ? 2.2 : 1;
+    const air = hov !== null ? (dense ? 1.12 : 2.2) : 1;
     if (picked === id) return { x: 0, y: -132, rotate: 0, scale: 1.16 };
     if (picked) return { x: t * (dense ? 40 : 58), y: -34, rotate: t * 6, scale: 0.94 };
-    if (mode === "open") return { x: t * (dense ? 56 : 88) * air, y: -138 + Math.abs(t) * 22, rotate: t * (dense ? 9 : 11) * air, scale: 1 };
+    if (mode === "open") {
+      if (dense) {
+        const k = i - (items.length - 1) / 2;
+        return { x: k * 152 * air, y: -172 - Math.abs(k) * 9, rotate: k * 4, scale: 0.72 };
+      }
+      return { x: t * 88 * air, y: -138 + Math.abs(t) * 22, rotate: t * 11 * air, scale: 1 };
+    }
     if (mode === "peek") return { x: t * (dense ? 18 : 26), y: -38 + Math.abs(t) * 8, rotate: t * 5, scale: 0.98 };
     return { x: t * (dense ? 6 : 9), y: -12 - (1 - Math.abs(t)) * 5, rotate: t * 1.8, scale: 0.97 };
   };
@@ -159,6 +167,17 @@ export function MemoFolder({
                   />
                 ))}
               </div>
+              {s.tag && (
+                <span
+                  className={cn(
+                    "pointer-events-none absolute left-1/2 top-full z-20 -translate-x-1/2 whitespace-nowrap text-[13px] font-semibold tracking-[-0.01em]",
+                    tone === "light" ? "text-[#1c1b19]" : "text-[#e9e7e2]"
+                  )}
+                  style={{ transform: `translateX(-50%) scale(${items.length > 4 ? 1 / 0.72 : 1})` }}
+                >
+                  {s.tag}
+                </span>
+              )}
             </motion.div>
           );
         })}

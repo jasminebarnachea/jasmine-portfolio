@@ -19,6 +19,15 @@ const certificateImages: Record<string, StaticImageData> = {
   smartbridge,
 };
 
+const shortNames = [
+  "CCNA Enterprise",
+  "CCNA Switching",
+  "CCNAv7 Intro",
+  "Cybersecurity",
+  "Oracle SQL",
+  "Salesforce VIP",
+];
+
 function CertSheet({ index, title, image }: { index: number; title: string; image: StaticImageData }) {
   return (
     <div className="cert-sheet flex h-full flex-col bg-white p-2">
@@ -40,6 +49,7 @@ export default function CertFolder() {
       id: cert.image,
       label: `Certificate ${index + 1}: ${cert.title}`,
       paper: "#ffffff",
+      tag: shortNames[index],
       href: image.src,
       content: <CertSheet index={index} title={cert.title} image={image} />,
     };
