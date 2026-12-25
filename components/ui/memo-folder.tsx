@@ -58,6 +58,7 @@ export function MemoFolder({
   const [open, setOpen] = useState(defaultOpen);
   const [hover, setHover] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
+  const [hov, setHov] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const items = sheets.slice(0, 6);
   const mode: Mode = open ? "open" : hover ? "peek" : "closed";
@@ -86,9 +87,10 @@ export function MemoFolder({
     const t = items.length === 1 ? 0 : (i / (items.length - 1)) * 2 - 1;
     const id = items[i].id;
     const dense = items.length > 4;
+    const air = hov !== null ? 2.2 : 1;
     if (picked === id) return { x: 0, y: -132, rotate: 0, scale: 1.16 };
     if (picked) return { x: t * (dense ? 40 : 58), y: -34, rotate: t * 6, scale: 0.94 };
-    if (mode === "open") return { x: t * (dense ? 56 : 88), y: -138 + Math.abs(t) * 22, rotate: t * (dense ? 9 : 11), scale: 1 };
+    if (mode === "open") return { x: t * (dense ? 56 : 88) * air, y: -138 + Math.abs(t) * 22, rotate: t * (dense ? 9 : 11) * air, scale: 1 };
     if (mode === "peek") return { x: t * (dense ? 18 : 26), y: -38 + Math.abs(t) * 8, rotate: t * 5, scale: 0.98 };
     return { x: t * (dense ? 6 : 9), y: -12 - (1 - Math.abs(t)) * 5, rotate: t * 1.8, scale: 0.97 };
   };
@@ -126,11 +128,13 @@ export function MemoFolder({
               className={cn("mf-sheet absolute bottom-3 left-1/2 -ml-[94px] h-[232px] w-[188px]", up ? "z-30" : "z-10")}
               initial={false}
               animate={place(i)}
+              onPointerEnter={() => setHov(i)}
+              onPointerLeave={() => setHov((h) => (h === i ? null : h))}
               transition={reduce ? { duration: 0 } : { ...spring, delay: open && !picked ? i * 0.035 : 0 }}
             >
               <div
                 className={cn(
-                  "relative h-full overflow-hidden rounded-[14px] transition-shadow duration-300",
+                  "mf-sheet-face relative h-full overflow-hidden rounded-[14px] transition-shadow duration-300",
                   up ? "shadow-[0_30px_50px_-14px_rgba(0,0,0,0.5),0_2px_6px_rgba(0,0,0,0.12)]" : "shadow-[0_8px_18px_-8px_rgba(0,0,0,0.45),0_0_0_0.5px_rgba(0,0,0,0.1)]",
                 )}
                 style={{ backgroundColor: s.paper ?? "#fff" }}
